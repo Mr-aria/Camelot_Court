@@ -1,0 +1,21 @@
+name: patch-error-handler
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: "!startsWith(github.event.head_commit.message, 'chore: patch error_handler')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/patch_error_handler.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bot.py
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: patch error_handler to skip transient network errors"
+            git push
+          fi
