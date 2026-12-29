@@ -26,7 +26,7 @@ from telegram import (
     Update,
 )
 from telegram.constants import ParseMode
-from telegram.error import BadRequest, NetworkError, RetryAfter, TelegramError, TimedOut
+from telegram.error import BadRequest, Conflict, NetworkError, RetryAfter, TelegramError, TimedOut
 from telegram.ext import (
     ApplicationBuilder,
     CallbackQueryHandler,
@@ -1314,7 +1314,7 @@ async def panel_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
 
 def _is_transient_error(err: BaseException) -> bool:
     """خطاهای گذرای شبکه / محدودیت نرخ تلگرام که نباید به مالک گزارش شوند."""
-    if isinstance(err, (NetworkError, TimedOut, RetryAfter)):
+    if isinstance(err, (NetworkError, TimedOut, RetryAfter, Conflict)):
         return True
     return type(err).__module__.startswith("httpx")
 
